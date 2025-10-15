@@ -5,13 +5,28 @@
  */
 
 #include <iostream>
+#include "menu.h"
 
 using namespace std;
 
 int main(){
 
+    int choix = -1;
+
     cout << "CIEL - Gestion centralisee des logs" << endl;
-    cout << "Programme en cours de developpement..." << endl;
+    cout << endl;
+
+    do{
+        afficherMenu();
+
+        cout << "Votre choix : ";
+        cin >> choix;
+
+        if (choix == 0){
+            cout << "Au revoir!" << endl;
+        }
+
+    }while(choix != 0);
 
     return 0;
 }
