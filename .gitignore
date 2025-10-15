@@ -1,0 +1,7 @@
+# Fichiers compiles
+*.o
+*.out
+*.exe
+
+# Dossier build
+build/
