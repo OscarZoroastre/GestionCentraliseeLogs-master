@@ -46,22 +46,22 @@ int choisirLog(int choixLog){
 
 int sudoLog(){
 
-    ifstream fichier("/var/log/auth.log");
+    ifstream fichierAuth("/var/log/auth.log");
 
-    if (!fichier.is_open()){
-        cout << "Erreur : impossible d'ouvrir /var/log/auth.log" << endl;
+    if (!fichierAuth.is_open()){
+        cout << "Erreur : impossible d'ouvrir le fichier /var/log/auth.log" << endl;
         return -1;
     }
 
     string ligne;
 
-    while (getline(fichier, ligne)){
+    while (getline(fichierAuth, ligne)){
         if (ligne.find("sudo") != string::npos){
             cout << ligne << endl;
         }
     }
 
-    fichier.close();
+    fichierAuth.close();
 
     return 1;
 }
