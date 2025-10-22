@@ -11,7 +11,7 @@ using namespace std;
 
 int main(){
 
-    int choix = -1;
+    int choixUtilisateur = -1;
 
     cout << "CIEL - Gestion centralisee des logs" << endl;
     cout << endl;
@@ -20,13 +20,20 @@ int main(){
         afficherMenu();
 
         cout << "Votre choix : ";
-        cin >> choix;
+        cin >> choixUtilisateur;
 
-        if (choix == 0){
-            cout << "Au revoir!" << endl;
+        if (choixUtilisateur == 0){
+            cout << "Vous avez choisi de quitter le programme." << endl;
+        }
+        else{
+            int resultatChoix = choisirLog(choixUtilisateur);
+
+            if (resultatChoix == -1){
+                cout << "Erreur : choix invalide." << endl;
+            }
         }
 
-    }while(choix != 0);
+    }while(choixUtilisateur != 0);
 
     return 0;
 }

@@ -8,5 +8,7 @@
 #define MENU_H
 
 void afficherMenu();
+int choisirLog(int choix);
+int sudoLog();
 
 #endif
