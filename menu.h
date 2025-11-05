@@ -28,5 +28,6 @@ typedef struct{
 void afficherMenu();
 int choisirLog(int choix);
 int sudoLog();
+int sshLog();
 
 #endif

@@ -6,6 +6,7 @@
 
 #include <iostream>
 #include <fstream>
+#include <sstream>
 #include "menu.h"
 
 using namespace std;
@@ -29,7 +30,8 @@ int choisirLog(int choixLog){
         resultat = sudoLog();
         break;
     case 2:
-        cout << "Option 2 pas encore implementee" << endl;
+        cout << "Vous avez choisi l'option 2 : Enregistrer les connexions SSH." << endl;
+        resultat = sshLog();
         break;
     case 3:
         cout << "Option 3 pas encore implementee" << endl;
@@ -62,6 +64,52 @@ int sudoLog(){
     }
 
     fichierAuth.close();
+
+    return 1;
+}
+
+int sshLog(){
+
+    ifstream fichierSyslog("/var/log/syslog");
+
+    if (!fichierSyslog.is_open()){
+        cout << "Erreur : impossible d'ouvrir le fichier /var/log/syslog" << endl;
+        return -1;
+    }
+
+    string ligne;
+
+    // parcours du fichier ligne par ligne
+    while (getline(fichierSyslog, ligne)){
+        // on cherche les lignes qui contiennent "ssh"
+        if (ligne.find("ssh") != string::npos){
+
+            SSHLogging sshlog;
+
+            istringstream fluxLigne(ligne);
+
+            string mois;
+            string jour;
+            string heure;
+            string nomPoste;
+
+            fluxLigne >> mois >> jour >> heure >> nomPoste;
+
+            sshlog.dateTime.date = mois + " " + jour;
+            sshlog.dateTime.heure = heure;
+            sshlog.nomPosteClient = nomPoste;
+            sshlog.nomUtilisateurConnecte = "";
+            sshlog.sshUtilisateur = "";
+            sshlog.sshServeur = "";
+            sshlog.sshPort = "";
+
+            cout << "Date : " << sshlog.dateTime.date
+                 << " Heure : " << sshlog.dateTime.heure
+                 << " Poste : " << sshlog.nomPosteClient << endl;
+        }
+    }
+
+    fichierSyslog.close();
 
     return 1;
 }
