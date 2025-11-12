@@ -29,5 +29,6 @@ void afficherMenu();
 int choisirLog(int choix);
 int sudoLog();
 int sshLog();
+int sauvegarderSSHLog(SSHLogging sshlog);
 
 #endif

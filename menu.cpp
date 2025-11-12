@@ -106,10 +106,34 @@ int sshLog(){
             cout << "Date : " << sshlog.dateTime.date
                  << " Heure : " << sshlog.dateTime.heure
                  << " Poste : " << sshlog.nomPosteClient << endl;
+
+            sauvegarderSSHLog(sshlog);
         }
     }
 
     fichierSyslog.close();
+
+    return 1;
+}
+
+int sauvegarderSSHLog(SSHLogging sshlog){
+
+    ofstream fichierSortie("ssh_connexion.txt", ios::app);
+
+    if (!fichierSortie.is_open()){
+        cout << "Erreur : impossible d'ouvrir le fichier ssh_connexion.txt" << endl;
+        return -1;
+    }
+
+    fichierSortie << sshlog.dateTime.date << ';'
+                  << sshlog.dateTime.heure << ';'
+                  << sshlog.nomPosteClient << ';'
+                  << sshlog.nomUtilisateurConnecte << ';'
+                  << sshlog.sshUtilisateur << ';'
+                  << sshlog.sshServeur << ';'
+                  << sshlog.sshPort << endl;
+
+    fichierSortie.close();
 
     return 1;
 }
