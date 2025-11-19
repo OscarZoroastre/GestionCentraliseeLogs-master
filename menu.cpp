@@ -34,9 +34,19 @@ int choisirLog(int choixLog){
         resultat = sshLog();
         break;
     case 3:
-        cout << "Option 3 pas encore implementee" << endl;
+        // TODO: a implementer pour le prochain sprint
+        cout << "Vous avez choisi l'option 3 : Surveiller le systeme d'information." << endl;
+        break;
+    case 4:
+        cout << "Test ecriture dans un fichier" << endl;
+        testEcritureFichier();
+        break;
+    case 5:
+        cout << "Test lecture d'un fichier" << endl;
+        testLectureFichier();
         break;
     case 0:
+        // Le choix 0 est gere dans main pour quitter le programme
         break;
     default:
         resultat = -1;
@@ -44,6 +54,44 @@ int choisirLog(int choixLog){
     }
 
     return resultat;
+}
+
+void testEcritureFichier(){
+
+    ofstream fichier("test.txt");
+
+    if (!fichier.is_open()){
+        cout << "Erreur : impossible de creer le fichier test.txt" << endl;
+        return;
+    }
+
+    fichier << "Ceci est une ligne de test" << endl;
+    fichier << "Voici une deuxieme ligne" << endl;
+    fichier << "Et une troisieme pour finir" << endl;
+
+    fichier.close();
+
+    cout << "Fichier test.txt cree avec succes" << endl;
+}
+
+void testLectureFichier(){
+
+    ifstream fichier("test.txt");
+
+    if (!fichier.is_open()){
+        cout << "Erreur : impossible d'ouvrir le fichier test.txt" << endl;
+        return;
+    }
+
+    string ligne;
+
+    cout << "Contenu du fichier test.txt :" << endl;
+
+    while (getline(fichier, ligne)){
+        cout << ligne << endl;
+    }
+
+    fichier.close();
 }
 
 int sudoLog(){

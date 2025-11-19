@@ -30,5 +30,7 @@ int choisirLog(int choix);
 int sudoLog();
 int sshLog();
 int sauvegarderSSHLog(SSHLogging sshlog);
+void testEcritureFichier();
+void testLectureFichier();
 
 #endif
