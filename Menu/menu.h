@@ -1,36 +1,22 @@
 /**
  * @file menu.h
- * @brief Fonctions du menu et structures de donnees
- * @author Aubin FRACCARO
+ * @brief Header du module menu
+ * @author A. FRACCARO
  */
 
 #ifndef MENU_H
 #define MENU_H
 
-#include <string>
-
-// Structure pour stocker date et heure
-typedef struct{
-    std::string date;
-    std::string heure;
-} SshDateTime;
-
-// Structure pour les infos de connexion SSH
-typedef struct{
-    SshDateTime dateTime;
-    std::string nomPosteClient;
-    std::string nomUtilisateurConnecte;
-    std::string sshUtilisateur;
-    std::string sshServeur;
-    std::string sshPort;
-} SSHLogging;
-
+/**
+ * @brief Affiche le menu principal de l'application.
+ */
 void afficherMenu();
-int choisirLog(int choix);
-int sudoLog();
-int sshLog();
-int sauvegarderSSHLog(SSHLogging sshlog);
-void testEcritureFichier();
-void testLectureFichier();
 
-#endif
+/**
+ * @brief Traite le choix du menu effectue par l'utilisateur.
+ * @param choixLog : choix du menu saisi par l'utilisateur.
+ * @return int : 1 si le choix est valide, -1 sinon.
+ */
+int choisirLog(int choixLog);
+
+#endif // MENU_H
