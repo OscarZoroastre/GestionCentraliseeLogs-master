@@ -31,4 +31,4 @@ Aubin Fraccaro - BTS CIEL IR
 
 ## Version
 
-Version 1.1 - Décembre 2025
+Version 1.2 - Décembre 2025
