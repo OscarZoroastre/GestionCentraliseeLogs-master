@@ -37,6 +37,14 @@ int choisirLog(int choixLog){
     case 3:
         cout << "Vous avez choisi l'option 3 : Surveiller le systeme d'information." << endl;
         break;
+    case 4:
+        cout << "Test ecriture dans un fichier" << endl;
+        testEcritureFichier();
+        break;
+    case 5:
+        cout << "Test lecture d'un fichier" << endl;
+        testLectureFichier();
+        break;
     case 0:
         // Le choix 0 est gere dans main pour quitter le programme
         break;
