@@ -2,8 +2,8 @@
  * @file main.cpp
  * @brief Programme principal de gestion centralisee des logs.
  * @author Aubin Fraccaro
- * @version v1.0
- * @date 2025-03-10
+ * @version v1.1
+ * @date 09/12/2025
  */
 
 #include <iostream>

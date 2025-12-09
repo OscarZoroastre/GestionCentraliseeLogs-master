@@ -2,8 +2,8 @@
  * @file menu.h
  * @brief Declarations des fonctions du menu de l'application.
  * @author Aubin Fraccaro
- * @version v1.0
- * @date 2025-03-10
+ * @version v1.1
+ * @date 09/12/2025
  */
 
 #ifndef MENU_H
