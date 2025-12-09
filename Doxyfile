@@ -7,7 +7,7 @@ PROJECT_NUMBER         = version
 
 PROJECT_BRIEF          = "Résumé du projet"
 
-PROJECT_LOGO           =
+PROJECT_LOGO           = # Ajouter le chemin vers votre logo (ex: logo.png)
 
 OUTPUT_DIRECTORY       = .
 
