@@ -1,7 +1,11 @@
 /**
  * @file main.cpp
- * @brief Programme principal
+ * @brief Programme principal - gestion centralisee des logs
  * @author Aubin FRACCARO
+ * @date 10 decembre 2025
+ * @version 1.2
+ *
+ * Point d'entree du programme, gere la boucle principale du menu
  */
 
 #include <iostream>
@@ -9,6 +13,10 @@
 
 using namespace std;
 
+/**
+ * @brief Point d'entree du programme.
+ * @return int Code de retour du programme.
+ */
 int main(){
 
     int choixUtilisateur = -1;
